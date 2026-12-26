@@ -22,6 +22,7 @@
   // Secrets (`wrangler secret put -c wrangler.mcp.jsonc <NAME>`):
   //   MCP_SECRET: equals opencidian-api's MCP_SECRET (the API answers 404 without it)
   //   IP_HASH_SALT, COOKIE_ENCRYPTION_KEY: random (`openssl rand -hex 32`)
+  //   INTERNAL_KEY_SHA256 (optional): SHA-256 of the key that marks your own calls (X-Api-Key)
   //   DASH_PROXY_KEY: this MCP's metrics-proxy key (its SHA-256 goes in the proxy's PROXY_KEYS)
 
   "kv_namespaces": [
