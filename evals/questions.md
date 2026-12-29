@@ -32,7 +32,41 @@ appear in the tool result.
 ## Vietnamese → Chinese: "cảm thấy" tiếng Trung là gì?
 
 - tool: search_meaning {"meaning": "cảm thấy"}
+- expect: "entries":[{"id":"觉得|覺得|jue2 de5"
 - expect: 感到
+
+## The everyday word comes first: "to eat" is 吃, not 食用
+
+- tool: search_meaning {"meaning": "to eat", "lang": "en"}
+- expect: "entries":[{"id":"吃|吃|chi1"
+
+## "ăn cơm" tiếng Trung là gì?
+
+- tool: search_meaning {"meaning": "ăn cơm"}
+- expect: "entries":[{"id":"吃饭|吃飯|chi1 fan4"
+
+## Common words are not surnames, and the other readings are offered: 他很高，还没还钱
+
+- tool: annotate_text {"text": "他很高，还没还钱。"}
+- expect: "id":"高|高|gao1","pinyin"
+- expect: "id":"还|還|hai2","pinyin"
+- expect: "id":"钱|錢|qian2","pinyin"
+- expect: "id":"还|還|huan2"
+
+## A word with two readings gives the everyday one: 东西 là đồ vật, không phải đông và tây
+
+- tool: lookup {"q": "东西", "limit": 1}
+- expect: "id":"东西|東西|dong1 xi5"
+
+## Every pinyin reading of a character: 行
+
+- tool: get_character {"char": "行"}
+- expect: "readings":["xíng","háng"
+
+## Hán Việt of a character Thiều Chửu lacks: 氧
+
+- tool: get_character {"char": "氧"}
+- expect: dưỡng
 
 ## English → Chinese
 

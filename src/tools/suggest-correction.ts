@@ -5,7 +5,13 @@ import { ApiError, apiFetch } from "../lib/api.js";
 import type { Env } from "../lib/env.js";
 
 export const suggestCorrectionInputSchema = z.object({
-  word: z.string().trim().min(1).max(40).describe("The word or character the fix is for, in hanzi (说, 觉得)."),
+  word: z
+    .string()
+    .trim()
+    .min(1)
+    .max(40)
+    .regex(/\p{Script=Han}/u, "needs at least one Chinese character")
+    .describe("The word or character the fix is for, in hanzi (说, 觉得)."),
   pinyin: z
     .string()
     .trim()

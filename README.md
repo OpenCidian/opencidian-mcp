@@ -17,7 +17,7 @@ opencidian-mcp (this repo) ──service binding──▶ opencidian-api ──�
 | `get_character` | `GET /v1/chars/{char}` | Hán Việt, pinyin, radical, parts, etymology, strokes, traditional forms. |
 | `words_with` | `GET /v1/words-with/{char}` | Words of 2+ characters containing it, HSK words first. |
 | `search_meaning` | `GET /v1/search` | Vietnamese (default) or English meaning → candidate Chinese words. |
-| `annotate_text` | `POST /v1/annotate` | Text (up to 2,000 characters) → words with pinyin, Hán Việt and meaning. |
+| `annotate_text` | `POST /v1/annotate` | Text (up to 2,000 characters) → words with pinyin, Hán Việt and meaning (the everyday reading), and `others`: the word's other readings. |
 | `suggest_correction` | `POST /v1/corrections` | Opens a public issue in [opencidian-data](https://github.com/OpenCidian/opencidian-data) (labels `correction`, `from-ai`); a maintainer turns it into a correction file. Never changes the data. 5 a minute for all MCP callers together. |
 | `about` | `GET /v1/meta` | Version, licence, full attribution, sources with their pinned versions. |
 

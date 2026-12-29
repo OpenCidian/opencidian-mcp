@@ -45,6 +45,11 @@ describe("suggest_correction", () => {
     assert.equal(suggestCorrectionInputSchema.safeParse({ word: "办", field: "hanviet", evidence: "x" }).success, false);
   });
 
+  it("refuses a word with no Chinese character, and takes a mixed one", () => {
+    assert.equal(suggestCorrectionInputSchema.safeParse({ ...input, word: "test" }).success, false);
+    assert.equal(suggestCorrectionInputSchema.safeParse({ ...input, word: "卡拉OK" }).success, true);
+  });
+
   it("turns the API's rate limit into an 'unavailable' tool error with its message", async () => {
     const { env } = envAnswering(429, { error: { code: "RATE_LIMITED", message: "Too many suggestions; try again in a minute" } });
     await assert.rejects(

@@ -23,7 +23,7 @@ export const GET_CHARACTER_INFO = {
   name: "get_character",
   title: "One Chinese character",
   description:
-    "Everything known about one character: Hán Việt readings (Thiều Chửu first, Unihan when Thiều Chửu has none), pinyin readings, a short English gloss, stroke count, radical, its parts (decomposition) and how it was formed (etymology: the meaning part and the sound part, each with its Hán Việt), and its traditional or simplified forms. Every field carries `src`. For the words a character is in, use words_with; for a character used as a word, lookup.",
+    "Everything known about one character: Hán Việt readings (Thiều Chửu first, Unihan when Thiều Chửu has none), every pinyin reading, the most used first (`pinyin.extra` lists those added from CC-CEDICT), a short English gloss, stroke count, radical, its parts (decomposition) and how it was formed (etymology: the meaning part and the sound part, each with its Hán Việt), and its traditional or simplified forms. Every field carries `src`. For the words a character is in, use words_with; for a character used as a word, lookup.",
 };
 
 export const getCharacterTool = defineReadTool({

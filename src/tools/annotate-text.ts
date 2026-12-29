@@ -22,7 +22,7 @@ export const ANNOTATE_TEXT_INFO = {
   name: "annotate_text",
   title: "Annotate a Chinese text",
   description:
-    "Splits Chinese text into words (longest match against the dictionary) and gives each its pinyin, Hán Việt per character, Vietnamese and English senses and entry `id`. `kind` is word, unknown (Chinese not in the dictionary: say so) or other (punctuation, Latin, digits). `otherReadings` > 0 means the word has more readings than the one shown: look it up when the reading matters. The split is by dictionary match, not grammar, and can be wrong (哪国人 comes out 哪 + 国人): check a split that changes the meaning.",
+    "Splits Chinese text into words (longest match against the dictionary) and gives each its pinyin, Hán Việt per character, Vietnamese and English senses and entry `id`. `kind` is word, unknown (Chinese not in the dictionary: say so) or other (punctuation, Latin, digits). The reading shown is the word's everyday one, not chosen from the sentence: when `otherReadings` > 0, compare it with `others` (the other readings and their meanings) and use the one that fits the sentence (还 is hái, but huán in 还钱). The split is by dictionary match, not grammar, and can be wrong (哪国人 comes out 哪 + 国人): check a split that changes the meaning.",
 };
 
 export const annotateTextTool = defineReadTool({
