@@ -11,7 +11,7 @@ import { wordsWithTool } from "./src/tools/words-with.js";
 export default defineConfig({
   slug: "opencidian",
   name: "OpenCidian MCP",
-  version: "0.3.0",
+  version: "0.4.0",
   description:
     "OpenCidian by Perxel: an open Chinese-Vietnamese dictionary. Look up words by hanzi, pinyin or Vietnamese; Hán Việt, pinyin and Vietnamese meaning per word; characters with their parts; annotate a Chinese text word by word. Every field says which source it came from. No sign-in; one tool, suggest_correction, opens a public GitHub issue and never changes the data. Data CC BY-SA 4.0 (credit \"OpenCidian by Perxel\"); about and how to connect: /llms.txt.",
   instructions:
