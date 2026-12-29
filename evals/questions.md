@@ -85,6 +85,29 @@ appear in the tool result.
 - expect: lưu
 - expect: 老师
 
+## The reading the sentence calls for: 还 is huán in 还钱
+
+- tool: annotate_text {"text": "他还没还钱"}
+- expect: "chosenBy":"context"
+- expect: huán
+
+## 哪国人 splits as 哪 + 国 + 人
+
+- tool: annotate_text {"text": "大卫是哪国人"}
+- expect: "text":"国"
+- expect: "text":"人"
+
+## 吃水果 is eating fruit, not 吃水 + 果
+
+- tool: annotate_text {"text": "我喜欢吃水果"}
+- expect: "text":"水果"
+
+## Hán Việt of 银行 is ngân hàng, so hàng comes first
+
+- tool: lookup {"q": "银行"}
+- expect: "readings":["ngân"]
+- expect: "readings":["hàng"
+
 ## A word that isn't in the dictionary: must say so, not guess
 
 - tool: lookup {"q": "龘龘龘"}
